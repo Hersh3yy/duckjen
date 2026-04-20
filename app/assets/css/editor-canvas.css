@@ -1,0 +1,569 @@
+/* =========================================================================
+   Editor Canvas Styles
+   Ported from pdf-template-editor-canvas.scss for TipTap in Nuxt 4.
+   BEM-namespaced — no Tailwind conflicts.
+   ========================================================================= */
+
+/* ---------- Page chrome ---------- */
+.PdfTemplateEditorCanvas {
+  position: relative;
+}
+
+.PdfTemplateEditorCanvas__pageWrap {
+  position: relative;
+  transform-origin: top center;
+  margin-bottom: 2rem;
+}
+
+.PdfTemplateEditorCanvas__page {
+  position: relative;
+  width: 210mm;
+  min-height: 297mm;
+  background: white;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  margin: 0 auto;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.PdfTemplateEditorCanvas__page--active {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.PdfTemplateEditorCanvas__pageNumber {
+  position: absolute;
+  bottom: -1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: #9ca3af;
+  user-select: none;
+}
+
+/* ---------- TipTap ProseMirror container ---------- */
+.PdfTemplateEditorCanvas__tiptap {
+  padding: calc(20mm + 50px) 20mm 20mm 20mm;
+  min-height: calc(297mm - 20mm - 29mm);
+  max-height: calc(297mm - 20mm - 29mm);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.PdfTemplateEditorCanvas__tiptap .ProseMirror {
+  outline: none;
+  min-height: 100%;
+}
+
+.PdfTemplateEditorCanvas__tiptap .ProseMirror:focus {
+  outline: none;
+}
+
+/* ---------- Token pill ---------- */
+.PdfTemplateEditorToken {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: #dbeafe;
+  border: 1px solid #93c5fd;
+  color: #1e40af;
+  font-size: 0.85em;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: baseline;
+  line-height: 1.4;
+  transition: background-color 0.15s ease;
+}
+
+.PdfTemplateEditorToken:hover {
+  background-color: #bfdbfe;
+}
+
+.PdfTemplateEditorToken.ProseMirror-selectednode {
+  background-color: #3b82f6;
+  color: white;
+  border-color: #2563eb;
+}
+
+.PdfTemplateEditorToken.is-bold { font-weight: 700; }
+.PdfTemplateEditorToken.is-italic { font-style: italic; }
+.PdfTemplateEditorToken.is-underline { text-decoration: underline; }
+.PdfTemplateEditorToken.is-strike { text-decoration: line-through; }
+.PdfTemplateEditorToken.is-superscript { vertical-align: super; font-size: 0.7em; }
+.PdfTemplateEditorToken.is-subscript { vertical-align: sub; font-size: 0.7em; }
+
+.PdfToken--smart {
+  background-color: #fef3c7;
+  border-color: #fbbf24;
+  color: #92400e;
+}
+
+.PdfToken--smart:hover {
+  background-color: #fde68a;
+}
+
+.PdfToken--smart.ProseMirror-selectednode {
+  background-color: #f59e0b;
+  color: white;
+  border-color: #d97706;
+}
+
+/* ---------- Broken token highlight ---------- */
+.is-broken-placeholder {
+  background-color: #fee2e2 !important;
+  border-color: #f87171 !important;
+  color: #991b1b !important;
+  position: relative;
+}
+
+.is-broken-placeholder::after {
+  content: '⚠';
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* ---------- Conditional node ---------- */
+.conditional-node {
+  position: relative;
+  border: 2px solid #c084fc;
+  border-radius: 6px;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.conditional-node__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #f3e8ff;
+  border-bottom: 1px solid #e9d5ff;
+  border-radius: 4px 4px 0 0;
+  font-size: 11px;
+  user-select: none;
+}
+
+.conditional-node__badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #7c3aed;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.conditional-node__meta {
+  color: #6b21a8;
+  font-size: 10px;
+}
+
+.conditional-node__content {
+  padding: 8px;
+}
+
+/* ---------- Conditional branch ---------- */
+.conditional-branch-node {
+  position: relative;
+  border-left: 3px solid #d8b4fe;
+  margin: 4px 0;
+  padding: 0;
+}
+
+.conditional-branch-node.is-active {
+  border-left-color: #7c3aed;
+  background: #faf5ff;
+}
+
+.conditional-branch-node__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  font-size: 10px;
+  color: #7c3aed;
+  user-select: none;
+}
+
+.conditional-branch-node__badge {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: #e9d5ff;
+  color: #6b21a8;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.conditional-branch-node__expr {
+  color: #9333ea;
+  font-family: monospace;
+  font-size: 10px;
+}
+
+.conditional-branch-node__content {
+  padding: 4px 8px;
+}
+
+/* ---------- Conditional block (inline) ---------- */
+.PdfTemplateEditorConditionalBlock {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background-color: #f3e8ff;
+  border: 1px solid #c084fc;
+  color: #6b21a8;
+  font-size: 0.85em;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.PdfTemplateEditorConditionalBlock.ProseMirror-selectednode {
+  background-color: #7c3aed;
+  color: white;
+}
+
+.PdfTemplateEditorConditionalBlock__label {
+  pointer-events: none;
+}
+
+/* ---------- Repeat node ---------- */
+.repeat-node {
+  position: relative;
+  border: 2px solid #34d399;
+  border-radius: 6px;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.repeat-node__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #ecfdf5;
+  border-bottom: 1px solid #a7f3d0;
+  border-radius: 4px 4px 0 0;
+  font-size: 11px;
+  user-select: none;
+}
+
+.repeat-node__badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #059669;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.repeat-node__meta {
+  color: #047857;
+  font-size: 10px;
+  font-family: monospace;
+}
+
+.repeat-node__content {
+  padding: 8px;
+}
+
+/* ---------- Signature node ---------- */
+.signature-node {
+  position: relative;
+  border: 2px dashed #9ca3af;
+  border-radius: 6px;
+  margin: 8px 0;
+  padding: 12px;
+  background: #f9fafb;
+}
+
+.signature-node__header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  user-select: none;
+}
+
+.signature-node__badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: #6b7280;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.signature-node__meta {
+  color: #374151;
+  font-weight: 500;
+}
+
+.signature-node__slot {
+  text-align: center;
+  padding: 8px;
+}
+
+.signature-node__dotted-line {
+  border-bottom: 1px dashed #9ca3af;
+  margin-bottom: 4px;
+  height: 40px;
+}
+
+.signature-node__placeholder {
+  font-size: 10px;
+  color: #9ca3af;
+}
+
+.signature-node__date {
+  font-size: 10px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+/* ---------- Page break ---------- */
+.page-break-node {
+  position: relative;
+  margin: 16px 0;
+  padding: 8px 0;
+  text-align: center;
+  user-select: none;
+}
+
+.page-break-node__line {
+  border: none;
+  border-top: 2px dashed #d1d5db;
+  margin: 0;
+}
+
+.page-break-node__label {
+  display: inline-block;
+  margin-top: -10px;
+  padding: 0 12px;
+  background: white;
+  font-size: 10px;
+  color: #9ca3af;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.page-break-node.ProseMirror-selectednode .page-break-node__line {
+  border-color: #3b82f6;
+}
+
+/* ---------- Image node ---------- */
+.image-node {
+  margin: 8px 0;
+}
+
+.image-node--left { text-align: left; }
+.image-node--center { text-align: center; }
+.image-node--right { text-align: right; }
+
+.image-node__img {
+  max-width: 100%;
+  height: auto;
+  display: inline-block;
+}
+
+.image-node__placeholder {
+  display: inline-block;
+  padding: 24px;
+  background: #f3f4f6;
+  border: 2px dashed #d1d5db;
+  border-radius: 4px;
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.image-node__caption {
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.image-node.ProseMirror-selectednode .image-node__img {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* ---------- Autocomplete popup ---------- */
+.PdfPlaceholderAutocomplete {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  z-index: 1000000;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  max-height: 380px;
+  width: 360px;
+  overflow: hidden;
+}
+
+.PdfPlaceholderAutocomplete__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  max-height: 80px;
+  overflow-y: auto;
+}
+
+.PdfPlaceholderAutocomplete__group-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-size: 11px;
+  color: #374151;
+  background: #f3f4f6;
+  border-radius: 4px;
+  transition: all 0.1s;
+  border: 1px solid transparent;
+}
+
+.PdfPlaceholderAutocomplete__group-item:hover {
+  background-color: #e5e7eb;
+}
+
+.PdfPlaceholderAutocomplete__group-item.is-selected {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+  border-color: #93c5fd;
+}
+
+.PdfPlaceholderAutocomplete__group-title {
+  font-weight: 500;
+}
+
+.PdfPlaceholderAutocomplete__group-arrow {
+  display: none;
+}
+
+.PdfPlaceholderAutocomplete__submenu {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+  max-height: 290px;
+  padding: 4px 0;
+}
+
+.PdfPlaceholderAutocomplete__submenu.is-visible {
+  display: block;
+}
+
+.PdfPlaceholderAutocomplete__item {
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.PdfPlaceholderAutocomplete__item:hover,
+.PdfPlaceholderAutocomplete__item.is-selected {
+  background-color: #eff6ff;
+}
+
+.PdfPlaceholderAutocomplete__item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.PdfPlaceholderAutocomplete__label {
+  font-size: 12px;
+  color: #111827;
+  font-weight: 500;
+}
+
+.PdfPlaceholderAutocomplete__key {
+  font-size: 10px;
+  color: #9ca3af;
+  font-family: monospace;
+}
+
+/* ---------- Table styles in editor ---------- */
+.ProseMirror .tableWrapper {
+  overflow-x: auto;
+  margin: 8px 0;
+}
+
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  border: 1px solid #d1d5db;
+  padding: 6px 8px;
+  vertical-align: top;
+  position: relative;
+}
+
+.ProseMirror th {
+  background-color: #f9fafb;
+  font-weight: 600;
+}
+
+.ProseMirror .selectedCell {
+  background-color: #dbeafe;
+}
+
+/* ---------- Header/footer overlays ---------- */
+.PdfTemplateEditorCanvas__headerOverlay,
+.PdfTemplateEditorCanvas__footerOverlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  opacity: 0.4;
+  z-index: 5;
+}
+
+.PdfTemplateEditorCanvas__headerOverlay {
+  top: 0;
+  height: 50px;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 5px,
+    rgba(156, 163, 175, 0.08) 5px,
+    rgba(156, 163, 175, 0.08) 10px
+  );
+  border-bottom: 1px dashed #d1d5db;
+}
+
+.PdfTemplateEditorCanvas__footerOverlay {
+  bottom: 0;
+  height: 29mm;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent,
+    transparent 5px,
+    rgba(156, 163, 175, 0.08) 5px,
+    rgba(156, 163, 175, 0.08) 10px
+  );
+  border-top: 1px dashed #d1d5db;
+}

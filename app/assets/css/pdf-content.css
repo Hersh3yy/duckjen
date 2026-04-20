@@ -1,0 +1,222 @@
+/*
+ * PDF Content Styles
+ * Ported from pdf-content.scss (the real production SCSS).
+ */
+
+/* Block-level elements */
+.block-text, .block-list, .block-table, .block-signature, .block-image, .block-horizontal-rule { display: block; }
+.block-horizontal-rule { display: block; margin: 0.5rem 0; }
+.block-horizontal-rule hr { border: none; border-top: 1px solid #000; margin: 0; }
+
+/* Text blocks */
+.block-text {
+  min-height: 0;
+  outline: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  display: block;
+  width: 100%;
+}
+
+/* Typography variants — PDF output sizes */
+.variant-h1 { font-size: 22px; font-weight: 900; line-height: 1.2; margin-top: 0; margin-bottom: 12px; }
+.variant-h2 { font-size: 18px; font-weight: 900; line-height: 1.25; margin-top: 0; margin-bottom: 12px; }
+.variant-paragraph { font-size: 10pt; line-height: 14.5pt; margin: 0; padding: 0; }
+.variant-small { font-size: 9pt; line-height: 1.35; }
+.variant-muted { font-size: 14px; line-height: 1.5; color: #6b7280; }
+
+.block-text.is-empty.variant-paragraph {
+  margin: 0;
+  min-height: 14.5pt;
+  line-height: 14.5pt;
+}
+
+/* Alignment */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; text-justify: inter-word; }
+
+/* Lists */
+.block-list { margin: 0 0 0.5rem 0; }
+
+.block-list ul, .block-list ul.list-bullet {
+  margin: 0.5em 0;
+  padding-left: 1.25rem;
+  list-style: disc !important;
+  color: #000;
+}
+
+.block-list ul.list-hyphen {
+  margin: 0.5em 0;
+  padding-left: 1.25rem;
+  list-style: none !important;
+}
+.block-list ul.list-hyphen li::marker { content: '- '; color: #000 !important; font-size: 1em; }
+
+.block-list ol, .block-list ol.list-decimal, .block-list ol.list-alpha {
+  margin: 0.5em 0;
+  padding-left: 1.25rem;
+  color: #000;
+}
+.block-list ol { list-style: decimal !important; }
+.block-list ol.list-decimal { list-style: decimal !important; }
+.block-list ol.list-alpha { list-style: lower-alpha !important; }
+
+.block-list li, .block-list li.list-item-content {
+  margin: 0;
+  outline: none;
+  white-space: normal;
+  font-size: inherit;
+  line-height: 1.5;
+  color: #000;
+  display: list-item !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.block-list li p, .block-list li .block-text { margin-bottom: 0 !important; }
+.block-list li::marker { color: #000 !important; font-size: 1em; }
+
+/* Nested lists */
+.block-list ul ul { margin-top: 0; margin-bottom: 0; list-style: circle !important; }
+.block-list ul ul ul { list-style: square !important; }
+.block-list ol ul, .block-list ul ol, .block-list ol ol { margin-top: 0; margin-bottom: 0; }
+
+/* First/last child collapse for list items and table cells */
+.list-item-content > .block-text:first-child, .list-item-content > p:first-child,
+.block-table td > .block-text:first-child, .block-table td > p:first-child,
+.block-table th > .block-text:first-child, .block-table th > p:first-child {
+  display: inline;
+  margin-top: 0;
+}
+.list-item-content > .block-text:last-child, .list-item-content > p:last-child,
+.block-table td > .block-text:last-child, .block-table td > p:last-child,
+.block-table th > .block-text:last-child, .block-table th > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Remove margin-bottom from block elements in table cells */
+.block-table td > p, .block-table td > .variant-paragraph, .block-table td > .variant-h1,
+.block-table td > .variant-h2, .block-table td > .variant-small, .block-table td > .block-text,
+.block-table th > p, .block-table th > .variant-paragraph, .block-table th > .variant-h1,
+.block-table th > .variant-h2, .block-table th > .variant-small, .block-table th > .block-text {
+  margin-bottom: 0;
+}
+
+/* Tables */
+.block-table { margin: 1rem 0; }
+.block-table table, .table-default, .table-minimal, .table-none, .table-striped, .table-compact {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: inherit;
+}
+.block-table td, .block-table th {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  outline: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+.table-default th, .table-default td { border: 1px solid rgba(0,0,0,0.12); padding: 6px 8px; }
+.table-default th { background-color: #f9fafb; }
+.table-minimal th, .table-minimal td { border: 0; border-bottom: 1px solid rgba(0,0,0,0.05); background: transparent; padding: 6px 8px; }
+.table-minimal th { border-bottom: 2px solid rgba(0,0,0,0.1); font-weight: 800; }
+.table-none th, .table-none td { border: 0; background: transparent; padding: 2px 8px 2px 0; }
+.table-none td:first-child, .table-none th:first-child { padding-left: 0; }
+.table-striped th, .table-striped td { border: 1px solid rgba(0,0,0,0.12); padding: 6px 8px; }
+.table-striped tbody tr:nth-child(even) { background-color: #f9fafb; }
+.table-striped th { background-color: rgba(0,0,0,0.04); }
+.table-compact th, .table-compact td { border: 1px solid rgba(0,0,0,0.12); padding: 4px 6px; font-size: 12px; }
+
+/* Ensure first row in tbody is NOT bold */
+.table-minimal tbody tr:first-child td, .table-default tbody tr:first-child td,
+.table-striped tbody tr:first-child td, .table-compact tbody tr:first-child td,
+.table-none tbody tr:first-child td { font-weight: normal; }
+
+/* Lists inside table cells */
+.block-table td .block-list { margin-bottom: 0; }
+.block-table td .block-list:only-child ul, .block-table td .block-list:only-child ol {
+  margin: 0;
+  padding-left: 1rem;
+}
+
+/* Images */
+.block-image { display: block; margin: 1rem 0; max-width: 100%; box-sizing: border-box; }
+.block-image .image-frame { display: inline-block; max-width: 100%; box-sizing: border-box; }
+.block-image img { max-width: 100%; height: auto; display: block; }
+.block-image.text-left { text-align: left; }
+.block-image.text-center { text-align: center; }
+.block-image.text-right { text-align: right; }
+.block-image.text-center img { margin: 0 auto; }
+.block-image.text-right img { margin-left: auto; }
+.block-image.is-inline { float: left; margin: 0 0.75rem 0.75rem 0; max-width: 60%; }
+.block-image.is-inline.wrap-right { float: right; margin: 0 0 0.75rem 0.75rem; }
+.smart-property-image { display: inline-block; max-width: 100%; height: auto; }
+
+/* Signature blocks */
+.signature-row { display: flex; gap: 16px; align-items: stretch; margin: 0.75rem 0; }
+.signature-box {
+  border: 1px solid #d1d5db; border-radius: 4px; padding: 0.75rem; background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); flex: 1 1 0; min-width: 0;
+  display: flex; flex-direction: column; box-sizing: border-box;
+}
+.signature-row--cols-2 .signature-box, .signature-row--cols-1 .signature-box {
+  flex: 0 0 calc((100% - 16px) / 2);
+  width: calc((100% - 16px) / 2);
+  max-width: calc((100% - 16px) / 2);
+}
+.signature-date, .signature-name, .signature-subtitle, .signature-footer, .signature-private-text {
+  width: 100%; box-sizing: border-box;
+}
+.signature-signing-area {
+  width: 100%; min-height: 50px; margin-bottom: 4px; display: flex;
+  align-items: center; justify-content: center;
+  border: 1px dashed #d1d5db; border-radius: 2px; background: #fff;
+  padding: 6px; position: relative; box-sizing: border-box;
+}
+.signature-image { display: block; max-width: 100%; max-height: 60px; object-fit: contain; }
+.signature-signing-space { width: 100%; min-height: 50px; display: block; position: relative; flex: 1 1 auto; }
+.signature-name { font-size: 13px; font-weight: 600; color: #111827; margin-top: 4px; margin-bottom: 4px; min-height: 18px; }
+.signature-placeholder { color: #9ca3af; font-style: italic; font-weight: normal; }
+.signature-line { border-bottom: 1px solid #d1d5db; margin-bottom: 4px; min-height: 1px; }
+.signature-date { font-size: 12px; color: #6b7280; margin-bottom: 4px; min-height: 16px; display: flex; align-items: baseline; gap: 4px; }
+.signature-date-label { font-weight: 500; color: #111827; }
+.signature-date-blank { display: inline-block; min-width: 80px; border-bottom: 1px solid #9ca3af; margin-left: 4px; }
+.signature-label { font-size: 12px; font-weight: 900; margin-bottom: 10px; display: block; border-bottom: 2px solid rgba(0,0,0,0.25); padding-bottom: 4px; }
+.signature-subtitle { font-size: 12px; color: #374151; margin-bottom: 4px; }
+.signature-dotted-line { font-size: 13px; letter-spacing: 1px; color: #111827; margin-bottom: 2px; }
+.signature-footer { font-size: 13px; font-weight: 600; color: #111827; margin-bottom: 2px; }
+.signature-private-text { font-size: 12px; font-style: italic; color: #374151; }
+
+/* Label ribbon */
+.label-ribbon { position: absolute; top: 0; left: 0; width: 46.33mm; height: 46.33mm; z-index: 1000; pointer-events: none; }
+.label-ribbon__shape { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #004f9f; clip-path: polygon(100% 0, 62.6% 0, 0 62.6%, 0 100%); }
+.label-ribbon__text { position: absolute; top: 38%; left: 38%; transform: translate(-50%, -50%) rotate(-45deg); color: #fff; font-family: Montserrat, sans-serif; font-weight: 700; font-size: 12pt; white-space: nowrap; }
+
+/* Token placeholder badges (unresolved tokens in preview) */
+.token-placeholder {
+  background: #fef3c7; padding: 1px 4px; border-radius: 2px;
+  font-size: 11px; color: #92400e; white-space: nowrap;
+}
+
+/* Page break */
+.page-break { break-after: page; page-break-after: always; }
+
+/* Print-specific rules */
+@media print {
+  .signature-signing-area { border: none; min-height: 50px; background: #fff; padding: 4px; }
+  .signature-date-blank { border-bottom: 1px solid #000; min-width: 80px; }
+  .block-table table { page-break-inside: auto; }
+  .block-table thead { display: table-header-group; }
+  .block-table tr { break-inside: avoid; page-break-inside: avoid; }
+  .block-signature, .signature-row { break-inside: avoid; page-break-inside: avoid; }
+  .block-image { break-inside: avoid; page-break-inside: avoid; }
+  .block-text { orphans: 2; widows: 2; }
+}
